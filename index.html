@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tương Lai Của Công Nghệ Giọng Nói AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --neon-green: #00ff9d;
+            --dark-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
+        }
+
+        .hero-bg {
+            background-image: radial-gradient(circle at 50% 50%, rgba(76, 29, 149, 0.4) 0%, rgba(15, 23, 42, 1) 70%);
+        }
+
+        /* Tech Flow Animation */
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: var(--neon-green);
+            position: absolute;
+            top: 0;
+            animation: scan 2s linear infinite;
+            opacity: 0;
+        }
+        
+        .scanning .scan-line {
+            opacity: 1;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+
+        /* Quiz Styles */
+        .option-btn.correct {
+            background-color: #059669 !important; /* green-600 */
+            border-color: #34d399 !important;
+        }
+        .option-btn.wrong {
+            background-color: #dc2626 !important; /* red-600 */
+            border-color: #f87171 !important;
+        }
+        .option-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-blue); 
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-700 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-2xl font-bold text-white brand-font">VOICE<span class="text-cyan-400">AI</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#intro" class="hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Giới thiệu</a>
+                        <a href="#technology" class="hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Công nghệ</a>
+                        <a href="#simulation" class="hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Mô phỏng</a>
+                        <a href="#deepfake" class="hover:text-red-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Deepfake</a>
+                        <a href="#quiz" class="bg-cyan-600 hover:bg-cyan-500 px-4 py-2 rounded-full text-sm font-bold transition-colors shadow-lg shadow-cyan-500/30">Thử Tài Quiz</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" class="bg-gray-800 p-2 rounded-md text-gray-400 hover:text-white focus:outline-none" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="hidden md:hidden bg-slate-900 border-b border-slate-700" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#intro" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:text-cyan-400">Giới thiệu</a>
+                <a href="#technology" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:text-cyan-400">Công nghệ</a>
+                <a href="#simulation" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:text-cyan-400">Mô phỏng</a>
+                <a href="#quiz" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:text-green-400">Quiz</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center hero-bg overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-cyan-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto" data-aos="zoom-in" data-aos-duration="1000">
+            <div class="mb-8 flex justify-center">
+                <div class="p-6 rounded-full bg-slate-800/50 border border-cyan-500/30 animate-bounce-slow">
+                    <i class="fas fa-microphone-lines text-7xl text-cyan-400"></i>
+                </div>
+            </div>
+            <h1 class="text-4xl md:text-7xl font-bold mb-6 leading-tight">
+                Tương Lai Của <br><span class="gradient-text">Giao Tiếp AI</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 font-light">
+                Từ "Công cụ hỗ trợ" thành "Người đồng hành". <br>
+                Khám phá công nghệ đằng sau Siri, ViVi và Deepfake.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#quiz" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full font-bold text-white hover:shadow-[0_0_20px_rgba(6,182,212,0.5)] transition-all transform hover:-translate-y-1">
+                    <i class="fas fa-gamepad mr-2"></i> Chơi Quiz Ngay
+                </a>
+                <a href="#deepfake" class="px-8 py-4 bg-slate-800 border border-red-500/50 rounded-full font-bold text-red-400 hover:bg-red-900/20 transition-all">
+                    <i class="fas fa-user-secret mr-2"></i> Cảnh báo Deepfake
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Intro Definitions -->
+    <section id="intro" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">Hai Nhánh Công Nghệ Chính</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-cyan-500 to-purple-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group hover:bg-slate-800 transition-colors" data-aos="fade-right">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fas fa-comments text-9xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-2">Speech Recognition (ASR)</h3>
+                    <p class="text-gray-400 italic mb-4">"Máy tính, viết lại lời tôi nói."</p>
+                    <p class="text-gray-300 mb-4">Công nghệ chuyển đổi sóng âm thành văn bản. Đây là nền tảng của việc gõ văn bản bằng giọng nói và ra lệnh cho trợ lý ảo.</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-slate-700 rounded-full text-xs">Siri</span>
+                        <span class="px-3 py-1 bg-slate-700 rounded-full text-xs">Google Docs Voice Typing</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl relative overflow-hidden group hover:bg-slate-800 transition-colors" data-aos="fade-left">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fas fa-fingerprint text-9xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-purple-400 mb-2">Speaker Recognition</h3>
+                    <p class="text-gray-400 italic mb-4">"Xác nhận danh tính: Đây là chủ nhân."</p>
+                    <p class="text-gray-300 mb-4">Công nghệ xác thực sinh trắc học dựa trên "Vân giọng" (Voiceprint). Dùng để đăng nhập ngân hàng hoặc bảo mật nhà thông minh.</p>
+                    <div class="flex gap-2">
+                        <span class="px-3 py-1 bg-slate-700 rounded-full text-xs">Voice ID Ngân hàng</span>
+                        <span class="px-3 py-1 bg-slate-700 rounded-full text-xs">Pháp y hình sự</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Technology Pipeline -->
+    <section id="technology" class="py-20 bg-slate-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Bên Trong "Hộp Đen" AI</h2>
+                <p class="text-gray-400">Nhấn vào từng bước để xem cách máy tính "nghe".</p>
+            </div>
+
+            <!-- Tech Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8" data-aos="fade-up">
+                <button onclick="switchTab('adc')" class="tab-btn active px-6 py-3 rounded-xl border border-cyan-500 bg-cyan-500/20 text-cyan-400 font-bold hover:scale-105 transition-all shadow-lg shadow-cyan-500/20">1. Thu Âm (ADC)</button>
+                <button onclick="switchTab('mfcc')" class="tab-btn px-6 py-3 rounded-xl border border-slate-600 bg-slate-700/50 text-gray-300 font-bold hover:border-cyan-500 hover:text-cyan-400 transition-all">2. Trích Xuất (MFCC)</button>
+                <button onclick="switchTab('am')" class="tab-btn px-6 py-3 rounded-xl border border-slate-600 bg-slate-700/50 text-gray-300 font-bold hover:border-cyan-500 hover:text-cyan-400 transition-all">3. Mô Hình Âm Học</button>
+                <button onclick="switchTab('lm')" class="tab-btn px-6 py-3 rounded-xl border border-slate-600 bg-slate-700/50 text-gray-300 font-bold hover:border-cyan-500 hover:text-cyan-400 transition-all">4. Giải Mã (Decoder)</button>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div class="glass-card p-8 rounded-2xl min-h-[350px] flex items-center justify-center relative border border-slate-600" data-aos="zoom-in">
+                <!-- Tab 1: ADC -->
+                <div id="adc-content" class="tab-content w-full grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-4">ADC: Analog-to-Digital Converter</h3>
+                        <p class="text-gray-300 mb-4 text-lg">
+                            Giọng nói là sóng cơ học liên tục. Máy tính cần biến nó thành chuỗi số 0 và 1.
+                        </p>
+                        <div class="bg-slate-900/50 p-4 rounded-lg border-l-4 border-cyan-500">
+                            <p class="text-sm text-gray-400"><strong>Tần số lấy mẫu:</strong> Thường là 44,100 lần/giây (44.1kHz) để đảm bảo chất lượng âm thanh trung thực.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 p-4 rounded-xl flex items-center justify-center h-56 border border-slate-700 relative overflow-hidden">
+                        <!-- Wave Animation -->
+                        <div class="flex items-end gap-1 h-32 w-full justify-center px-4 z-10">
+                            <div class="w-3 bg-cyan-600 h-10 animate-[bounce_1s_infinite]"></div>
+                            <div class="w-3 bg-cyan-500 h-16 animate-[bounce_1.2s_infinite]"></div>
+                            <div class="w-3 bg-cyan-400 h-24 animate-[bounce_0.8s_infinite]"></div>
+                            <div class="w-3 bg-cyan-300 h-32 animate-[bounce_1.5s_infinite]"></div>
+                            <div class="w-3 bg-cyan-400 h-20 animate-[bounce_1.1s_infinite]"></div>
+                            <div class="w-3 bg-cyan-500 h-12 animate-[bounce_0.9s_infinite]"></div>
+                        </div>
+                        <div class="absolute bottom-2 text-xs text-gray-500 font-mono">Converting Signal...</div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: MFCC -->
+                <div id="mfcc-content" class="tab-content hidden w-full grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-4">MFCC: "Vân Tay" Âm Thanh</h3>
+                        <p class="text-gray-300 mb-4 text-lg">
+                            Loại bỏ nhiễu nền và tần số thừa. Chỉ giữ lại những đặc điểm quan trọng nhất giúp phân biệt các âm vị (ví dụ: phân biệt "A" và "E").
+                        </p>
+                        <div class="bg-slate-900/50 p-4 rounded-lg border-l-4 border-purple-500">
+                            <p class="text-sm text-gray-400">Kết quả là một biểu đồ quang phổ (Spectrogram) mà máy tính có thể "nhìn" thấy.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 p-4 rounded-xl flex items-center justify-center h-56 border border-slate-700 bg-[url('https://upload.wikimedia.org/wikipedia/commons/c/c5/Spectrogram-19thC.png')] bg-cover bg-center group cursor-pointer relative overflow-hidden">
+                         <div class="absolute inset-0 bg-cyan-500/10 group-hover:bg-transparent transition-all"></div>
+                         <div class="scan-line"></div>
+                         <span class="z-10 bg-black/80 px-4 py-2 rounded text-cyan-400 font-mono border border-cyan-500/30">Spectrogram Analysis</span>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Acoustic Model -->
+                <div id="am-content" class="tab-content hidden w-full grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-4">Mô hình Âm học (Neural Network)</h3>
+                        <p class="text-gray-300 mb-4 text-lg">
+                            Đây là bộ não AI. Nó nhận biểu đồ quang phổ và đoán xem đó là âm thanh gì.
+                        </p>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><i class="fas fa-microchip text-purple-400 mr-2"></i><strong>Input:</strong> Đặc trưng âm thanh (MFCC)</li>
+                            <li><i class="fas fa-question text-purple-400 mr-2"></i><strong>Process:</strong> Tính xác suất (Probability)</li>
+                            <li><i class="fas fa-arrow-right text-purple-400 mr-2"></i><strong>Output:</strong> "Có 95% đây là âm /k/"</li>
+                        </ul>
+                    </div>
+                    <div class="flex items-center justify-center h-56 relative">
+                         <!-- Neural Net Vis -->
+                         <div class="grid grid-cols-3 gap-8">
+                             <div class="flex flex-col gap-2 justify-center">
+                                 <div class="w-4 h-4 rounded-full bg-gray-500"></div>
+                                 <div class="w-4 h-4 rounded-full bg-gray-500"></div>
+                                 <div class="w-4 h-4 rounded-full bg-gray-500"></div>
+                             </div>
+                             <div class="flex flex-col gap-2 justify-center">
+                                 <div class="w-6 h-6 rounded-full bg-purple-500 animate-pulse"></div>
+                                 <div class="w-6 h-6 rounded-full bg-purple-500 animate-pulse" style="animation-delay: 0.1s"></div>
+                                 <div class="w-6 h-6 rounded-full bg-purple-500 animate-pulse" style="animation-delay: 0.2s"></div>
+                                 <div class="w-6 h-6 rounded-full bg-purple-500 animate-pulse" style="animation-delay: 0.3s"></div>
+                             </div>
+                             <div class="flex flex-col gap-2 justify-center">
+                                 <div class="w-4 h-4 rounded-full bg-cyan-400 shadow-[0_0_10px_cyan]"></div>
+                                 <div class="w-4 h-4 rounded-full bg-gray-500"></div>
+                             </div>
+                         </div>
+                         <!-- Lines -->
+                         <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-30">
+                             <line x1="30%" y1="40%" x2="50%" y2="30%" stroke="white" stroke-width="1" />
+                             <line x1="30%" y1="40%" x2="50%" y2="50%" stroke="white" stroke-width="1" />
+                             <line x1="30%" y1="60%" x2="50%" y2="50%" stroke="white" stroke-width="1" />
+                             <line x1="50%" y1="30%" x2="70%" y2="40%" stroke="cyan" stroke-width="2" />
+                         </svg>
+                    </div>
+                </div>
+
+                <!-- Tab 4: Language Model -->
+                <div id="lm-content" class="tab-content hidden w-full grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-cyan-400 mb-4">Mô hình Ngôn ngữ & Giải mã</h3>
+                        <p class="text-gray-300 mb-4 text-lg">
+                            AI dùng kiến thức ngữ pháp để ghép các âm vị thành từ có nghĩa. Nó sửa lỗi dựa trên ngữ cảnh.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-red-900/20 border border-red-500/30 rounded text-gray-400">
+                                <span class="text-red-500 font-bold">X</span> Máy nghe: "Con cá <strong>cha</strong>" (Sai ngữ cảnh)
+                            </div>
+                            <div class="p-3 bg-green-900/20 border border-green-500/50 rounded text-gray-300 shadow-[0_0_15px_rgba(0,255,0,0.1)]">
+                                <span class="text-green-500 font-bold">✔</span> AI sửa thành: "Con cá <strong>tra</strong>" (Đúng xác suất)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <i class="fas fa-spell-check text-9xl text-green-400 opacity-80"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Smart Home Interactive -->
+    <section id="simulation" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-8" data-aos="fade-down">Mô Phỏng: Nhà Thông Minh</h2>
+            <p class="text-center text-gray-400 mb-12">Hãy đóng vai chủ nhân ngôi nhà và ra lệnh.</p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Control Panel -->
+                <div class="md:col-span-1 space-y-4" data-aos="fade-right">
+                    <div class="glass-card p-6 rounded-2xl h-full flex flex-col">
+                        <h3 class="text-xl font-bold text-cyan-400 mb-6 border-b border-gray-700 pb-2"><i class="fas fa-microphone-alt mr-2"></i>Bảng Lệnh Giọng Nói</h3>
+                        <div class="space-y-3 flex-grow">
+                            <button onclick="simulateVoice('lights')" class="w-full text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-yellow-400 transition-all flex items-center group shadow-md">
+                                <div class="w-10 h-10 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 mr-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-white font-bold text-sm">"Bật đèn phòng khách"</span>
+                                    <span class="text-[10px] text-gray-500 uppercase tracking-wider">Intent: Turn_On_Lights</span>
+                                </div>
+                            </button>
+
+                            <button onclick="simulateVoice('music')" class="w-full text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-purple-500 transition-all flex items-center group shadow-md">
+                                <div class="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 mr-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-music"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-white font-bold text-sm">"Mở nhạc Chill"</span>
+                                    <span class="text-[10px] text-gray-500 uppercase tracking-wider">Intent: Play_Music</span>
+                                </div>
+                            </button>
+
+                            <button onclick="simulateVoice('party')" class="w-full text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-pink-500 transition-all flex items-center group shadow-md">
+                                <div class="w-10 h-10 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 mr-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-glass-cheers"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-white font-bold text-sm">"Chế độ Tiệc Tùng"</span>
+                                    <span class="text-[10px] text-gray-500 uppercase tracking-wider">Routine: Party_Mode</span>
+                                </div>
+                            </button>
+
+                            <button onclick="simulateVoice('security')" class="w-full text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-red-500 transition-all flex items-center group shadow-md">
+                                <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-red-400 mr-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-white font-bold text-sm">"Khóa cửa đi ngủ"</span>
+                                    <span class="text-[10px] text-gray-500 uppercase tracking-wider">Routine: Security_Lock</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <!-- AI Response Log -->
+                        <div class="mt-6 p-4 bg-black/60 rounded-lg min-h-[60px] border border-gray-700 font-mono text-xs">
+                            <span class="text-gray-500"> > AI Assistant:</span>
+                            <div id="ai-response" class="text-green-400 mt-1 typing-effect">Waiting for command...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Room -->
+                <div class="md:col-span-2 relative h-[500px] bg-slate-800 rounded-3xl overflow-hidden border-4 border-slate-700 shadow-2xl group" data-aos="fade-left">
+                    <!-- Room Background -->
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] bg-cover bg-center transition-all duration-1000 filter brightness-[0.3]" id="room-bg"></div>
+                    
+                    <!-- Overlay Colors for Modes -->
+                    <div id="party-overlay" class="absolute inset-0 bg-gradient-to-tr from-purple-500/0 via-pink-500/0 to-blue-500/0 mix-blend-overlay transition-all duration-500"></div>
+
+                    <!-- Elements -->
+                    <!-- Main Light -->
+                    <div id="visual-light" class="absolute top-1/4 right-1/4 w-64 h-64 bg-yellow-400/0 rounded-full blur-[80px] transition-all duration-700 mix-blend-screen"></div>
+
+                    <!-- Security Shield -->
+                    <div id="security-shield" class="absolute inset-0 border-[20px] border-green-500/0 transition-all duration-500 pointer-events-none z-20 flex items-center justify-center">
+                        <div class="bg-green-600 text-white px-6 py-3 rounded-full font-bold transform scale-0 transition-transform duration-300 shadow-lg" id="security-badge">
+                            <i class="fas fa-lock mr-2"></i> SYSTEM ARMED
+                        </div>
+                    </div>
+
+                    <!-- Music Visualizer -->
+                    <div class="absolute bottom-10 left-10 flex items-end gap-1 h-16 opacity-0 transition-opacity duration-500" id="music-viz">
+                        <div class="w-3 bg-cyan-400 h-4 animate-[bounce_0.5s_infinite]"></div>
+                        <div class="w-3 bg-purple-400 h-8 animate-[bounce_0.7s_infinite]"></div>
+                        <div class="w-3 bg-pink-400 h-12 animate-[bounce_0.4s_infinite]"></div>
+                        <div class="w-3 bg-blue-400 h-6 animate-[bounce_0.6s_infinite]"></div>
+                    </div>
+
+                    <!-- Status Text -->
+                    <div class="absolute top-6 left-6 bg-black/60 backdrop-blur px-4 py-2 rounded-lg border border-white/10 text-white text-sm">
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                            <span>System Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Deepfake Analysis (New & Expanded) -->
+    <section id="deepfake" class="py-20 bg-black relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-red-900/10 skew-x-12"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <h2 class="text-4xl font-bold text-red-500 mb-12 text-center flex items-center justify-center gap-3" data-aos="fade-down">
+                <i class="fas fa-user-secret"></i> Phòng Thí Nghiệm Deepfake
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                        Bạn có tin vào tai mình không? Công nghệ <strong>Voice Cloning</strong> hiện nay có thể sao chép giọng nói chỉ với 3 giây mẫu.
+                        <br><br>
+                        Hãy thử nghe hai mẫu âm thanh dưới đây. Một là người thật, một là AI. Bạn có phân biệt được không?
+                    </p>
+                    
+                    <div class="bg-slate-900 p-6 rounded-xl border border-slate-700 shadow-2xl relative">
+                        <div class="absolute -top-3 -right-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full animate-pulse">LIVE TEST</div>
+                        
+                        <!-- Sample A -->
+                        <div class="mb-4">
+                            <div class="flex justify-between text-gray-400 text-sm mb-1">
+                                <span>Mẫu Giọng A</span>
+                                <span>00:05</span>
+                            </div>
+                            <div class="bg-slate-800 p-4 rounded-lg flex items-center justify-between cursor-pointer hover:bg-slate-700 transition-colors group" onclick="playSample('A')">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-play" id="icon-A"></i>
+                                    </div>
+                                    <div class="h-8 w-32 flex items-center gap-1">
+                                        <!-- Fake waveform -->
+                                        <div class="w-1 h-3 bg-gray-500 rounded-full"></div>
+                                        <div class="w-1 h-5 bg-gray-500 rounded-full"></div>
+                                        <div class="w-1 h-8 bg-gray-500 rounded-full"></div>
+                                        <div class="w-1 h-4 bg-gray-500 rounded-full"></div>
+                                        <div class="w-1 h-6 bg-gray-500 rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sample B -->
+                        <div class="mb-6">
+                            <div class="flex justify-between text-gray-400 text-sm mb-1">
+                                <span>Mẫu Giọng B</span>
+                                <span>00:05</span>
+                            </div>
+                            <div class="bg-slate-800 p-4 rounded-lg flex items-center justify-between cursor-pointer hover:bg-slate-700 transition-colors group" onclick="playSample('B')">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-play" id="icon-B"></i>
+                                    </div>
+                                    <div class="h-8 w-32 flex items-center gap-1">
+                                        <!-- Fake waveform -->
+                                        <div class="w-1 h-4 bg-gray-500 rounded-full"></div>
+                                        <div class="w-1 h-7 bg-gray-500 rounded-full"></div>
+                                        <div class="w-1 h-3 bg-gray-500 rounded-full"></div>
+                                        <div class="w-1 h-8 bg-gray-500 rounded-full"></div>
+                                        <div class="w-1 h-5 bg-gray-500 rounded-full"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reveal Button -->
+                        <button onclick="revealDeepfake()" class="w-full py-3 bg-gradient-to-r from-red-600 to-orange-600 rounded-lg font-bold text-white shadow-lg hover:shadow-red-500/30 transition-all transform hover:-translate-y-1">
+                            <i class="fas fa-magnifying-glass-chart mr-2"></i> BẬT PHÂN TÍCH QUANG PHỔ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Analysis Screen -->
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 h-[400px] relative overflow-hidden flex flex-col items-center justify-center" data-aos="fade-left">
+                    <div id="analysis-placeholder" class="text-center">
+                        <i class="fas fa-wave-square text-6xl text-gray-700 mb-4"></i>
+                        <p class="text-gray-500">Chưa có dữ liệu phân tích.</p>
+                    </div>
+
+                    <div id="analysis-result" class="hidden w-full h-full flex flex-col">
+                        <h3 class="text-white font-bold mb-4 flex justify-between items-center">
+                            KẾT QUẢ PHÂN TÍCH
+                            <span class="text-xs bg-green-900 text-green-400 px-2 py-1 rounded">AI DETECTED</span>
+                        </h3>
+                        
+                        <!-- Comparison View -->
+                        <div class="space-y-4 flex-grow">
+                            <!-- A Analysis -->
+                            <div class="bg-red-900/20 border border-red-500/30 p-3 rounded">
+                                <div class="flex justify-between text-xs text-red-400 mb-1">
+                                    <span>MẪU A (AI DEEPFAKE)</span>
+                                    <span>Độ tự nhiên: 82%</span>
+                                </div>
+                                <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-red-500 w-[82%]"></div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-2"><i class="fas fa-triangle-exclamation mr-1"></i> Phát hiện: Nhịp thở không đều, tần số nền quá phẳng.</p>
+                            </div>
+
+                            <!-- B Analysis -->
+                            <div class="bg-green-900/20 border border-green-500/30 p-3 rounded">
+                                <div class="flex justify-between text-xs text-green-400 mb-1">
+                                    <span>MẪU B (NGƯỜI THẬT)</span>
+                                    <span>Độ tự nhiên: 100%</span>
+                                </div>
+                                <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-green-500 w-full"></div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-2"><i class="fas fa-check mr-1"></i> Có các dao động vi mô tự nhiên (Micro-fluctuations).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Advanced Quiz (New) -->
+    <section id="quiz" class="py-24 bg-slate-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-white mb-2">Thử Thách Kiến Thức</h2>
+                <p class="text-gray-400">Bạn hiểu công nghệ giọng nói đến mức nào?</p>
+            </div>
+
+            <!-- Quiz Container -->
+            <div class="glass-card p-8 md:p-12 rounded-3xl relative overflow-hidden" data-aos="zoom-in">
+                <!-- Progress Bar -->
+                <div class="absolute top-0 left-0 w-full h-2 bg-slate-800">
+                    <div id="quiz-progress" class="h-full bg-gradient-to-r from-cyan-500 to-purple-500 w-0 transition-all duration-500"></div>
+                </div>
+
+                <!-- Start Screen -->
+                <div id="quiz-start" class="text-center py-8">
+                    <div class="w-24 h-24 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl text-cyan-400 shadow-[0_0_20px_rgba(6,182,212,0.3)] animate-bounce-slow">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Sẵn sàng chưa?</h3>
+                    <p class="text-gray-300 mb-8">Bài kiểm tra gồm 5 câu hỏi về Lịch sử, Công nghệ và Ứng dụng của Voice AI.</p>
+                    <button onclick="startQuiz()" class="px-8 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl transition-all transform hover:scale-105 shadow-lg">Bắt đầu ngay</button>
+                </div>
+
+                <!-- Question Screen (Hidden by default) -->
+                <div id="quiz-question" class="hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-cyan-400 font-bold text-sm bg-cyan-900/30 px-3 py-1 rounded-full" id="q-number">Câu 1/5</span>
+                        <span class="text-gray-400 text-sm" id="q-score">Điểm: 0</span>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white mb-8 leading-relaxed" id="q-text">Nội dung câu hỏi ở đây?</h3>
+                    <div class="grid gap-4" id="q-options">
+                        <!-- Options injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Result Screen (Hidden by default) -->
+                <div id="quiz-result" class="hidden text-center py-8">
+                    <div class="mb-6">
+                        <i class="fas fa-trophy text-6xl text-yellow-400 mb-4 block"></i>
+                        <h3 class="text-3xl font-bold text-white mb-2">Hoàn Thành!</h3>
+                        <p class="text-gray-400">Bạn đã trả lời đúng:</p>
+                    </div>
+                    <div class="text-5xl font-bold text-cyan-400 mb-8" id="final-score">4/5</div>
+                    <div class="text-gray-300 mb-8 max-w-md mx-auto" id="final-message">Xuất sắc! Bạn là chuyên gia AI tương lai.</div>
+                    <button onclick="resetQuiz()" class="px-8 py-3 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-xl transition-all">Làm lại</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-bold text-white mb-6 brand-font">VOICE<span class="text-cyan-400">AI</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-8 text-sm">
+                Được xây dựng dựa trên nghiên cứu học thuật về Xử lý ngôn ngữ tự nhiên và Nhận dạng giọng nói. <br>
+                Cảnh báo: Luôn kiểm chứng thông tin khi nhận cuộc gọi khẩn cấp.
+            </p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors"><i class="fab fa-facebook text-2xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors"><i class="fab fa-github text-2xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors"><i class="fab fa-linkedin text-2xl"></i></a>
+            </div>
+            <p class="text-xs text-gray-600">
+                &copy; 2025 AI Research Project. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // AOS Init
+        AOS.init({ once: true, offset: 50, duration: 800 });
+
+        // --- TECH TAB LOGIC ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-cyan-500/20', 'text-cyan-400', 'border-cyan-500', 'shadow-lg');
+                btn.classList.add('text-gray-300', 'border-slate-600', 'bg-slate-700/50');
+            });
+            document.getElementById(tabId + '-content').classList.remove('hidden');
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.remove('text-gray-300', 'border-slate-600', 'bg-slate-700/50');
+            activeBtn.classList.add('active', 'bg-cyan-500/20', 'text-cyan-400', 'border-cyan-500', 'shadow-lg');
+        }
+
+        // --- SMART HOME SIMULATION ---
+        function simulateVoice(type) {
+            const aiResponse = document.getElementById('ai-response');
+            const roomBg = document.getElementById('room-bg');
+            const overlay = document.getElementById('party-overlay');
+            const light = document.getElementById('visual-light');
+            const music = document.getElementById('music-viz');
+            const shield = document.getElementById('security-shield');
+            const badge = document.getElementById('security-badge');
+
+            // Reset states
+            aiResponse.innerText = "Processing...";
+            aiResponse.className = "text-yellow-400 mt-1 typing-effect";
+            
+            setTimeout(() => {
+                // Reset basic visuals
+                roomBg.className = "absolute inset-0 bg-cover bg-center transition-all duration-1000 filter brightness-[0.3]";
+                roomBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')";
+                overlay.className = "absolute inset-0 transition-all duration-500 bg-transparent";
+                light.className = "absolute top-1/4 right-1/4 w-64 h-64 bg-yellow-400/0 rounded-full blur-[80px] transition-all duration-700 mix-blend-screen";
+                music.classList.add('opacity-0');
+                shield.classList.replace('border-green-500/50', 'border-green-500/0');
+                badge.classList.remove('scale-100');
+                badge.classList.add('scale-0');
+
+                if(type === 'lights') {
+                    aiResponse.innerText = "OK. Đã bật đèn phòng khách.";
+                    aiResponse.className = "text-green-400 mt-1";
+                    roomBg.classList.replace('brightness-[0.3]', 'brightness-100');
+                    light.classList.replace('bg-yellow-400/0', 'bg-yellow-400/60');
+                } 
+                else if (type === 'music') {
+                    aiResponse.innerText = "Đang phát playlist: Lofi Study Chill.";
+                    aiResponse.className = "text-purple-400 mt-1";
+                    music.classList.remove('opacity-0');
+                }
+                else if (type === 'party') {
+                    aiResponse.innerText = "Kích hoạt chế độ Tiệc tùng! 🎵";
+                    aiResponse.className = "text-pink-400 mt-1";
+                    roomBg.classList.replace('brightness-[0.3]', 'brightness-75');
+                    overlay.className = "absolute inset-0 bg-gradient-to-tr from-purple-500/40 via-pink-500/40 to-blue-500/40 mix-blend-overlay animate-pulse";
+                    music.classList.remove('opacity-0');
+                }
+                else if (type === 'security') {
+                    aiResponse.innerText = "Hệ thống an ninh đã kích hoạt. Cửa đã khóa.";
+                    aiResponse.className = "text-red-400 mt-1 font-bold";
+                    roomBg.classList.replace('brightness-[0.3]', 'brightness-[0.1]'); // Darker
+                    roomBg.style.backgroundImage = "none"; // Blackout
+                    roomBg.classList.add('bg-slate-950');
+                    shield.classList.replace('border-green-500/0', 'border-green-500/50');
+                    badge.classList.replace('scale-0', 'scale-100');
+                }
+            }, 600);
+        }
+
+        // --- DEEPFAKE ANALYSIS ---
+        function playSample(id) {
+            // Reset icons
+            document.getElementById('icon-A').className = "fas fa-play";
+            document.getElementById('icon-B').className = "fas fa-play";
+            
+            // Set active icon
+            const icon = document.getElementById('icon-' + id);
+            icon.className = "fas fa-pause";
+            
+            // Simulate playing (reset after 2s)
+            setTimeout(() => {
+                icon.className = "fas fa-play";
+            }, 2000);
+        }
+
+        function revealDeepfake() {
+            document.getElementById('analysis-placeholder').classList.add('hidden');
+            const result = document.getElementById('analysis-result');
+            result.classList.remove('hidden');
+            result.classList.add('animate-pulse'); // Initial flash
+            setTimeout(() => result.classList.remove('animate-pulse'), 500);
+        }
+
+        // --- QUIZ SYSTEM ---
+        const questions = [
+            {
+                q: "Công nghệ nào giúp máy tính 'hiểu' được ý nghĩa của câu nói sau khi đã chuyển thành văn bản?",
+                a: ["ADC (Chuyển đổi tín hiệu)", "NLP (Xử lý ngôn ngữ tự nhiên)", "MFCC (Trích xuất đặc trưng)", "GPS (Định vị toàn cầu)"],
+                correct: 1
+            },
+            {
+                q: "Tại sao nhận diện giọng nói tiếng Việt lại khó khăn đối với AI?",
+                a: ["Do người Việt nói quá nhanh", "Do tiếng Việt có thanh điệu (6 dấu) và đa phương ngữ", "Do không đủ micro thu âm", "Do AI không thích tiếng Việt"],
+                correct: 1
+            },
+            {
+                q: "Hiệu ứng 'Cocktail Party' trong công nghệ giọng nói đề cập đến vấn đề gì?",
+                a: ["Máy bị say khi nghe giọng nói", "Khả năng lọc tạp âm để nghe một người nói trong đám đông", "Khả năng pha chế đồ uống bằng giọng nói", "Máy tự động bật nhạc tiệc tùng"],
+                correct: 1
+            },
+            {
+                q: "Để phòng tránh lừa đảo Deepfake Voice (giả giọng người thân), bạn nên làm gì?",
+                a: ["Không bao giờ nghe điện thoại", "Chuyển tiền ngay lập tức", "Thiết lập 'Mật khẩu gia đình' và gọi lại xác minh", "Chỉ nhắn tin, không gọi điện"],
+                correct: 2
+            },
+            {
+                q: "Công ty nào tại Việt Nam phát triển trợ lý ảo ViVi trên xe VinFast?",
+                a: ["FPT.AI", "Zalo AI", "VinBigData", "Viettel AI"],
+                correct: 2
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-question').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQ];
+            document.getElementById('q-number').innerText = `Câu ${currentQ + 1}/${questions.length}`;
+            document.getElementById('q-score').innerText = `Điểm: ${score}`;
+            document.getElementById('q-text').innerText = q.q;
+            
+            // Update progress bar
+            const progress = ((currentQ) / questions.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${progress}%`;
+
+            const optsDiv = document.getElementById('q-options');
+            optsDiv.innerHTML = '';
+            
+            q.a.forEach((ans, index) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 rounded-xl bg-slate-800 border border-slate-600 hover:bg-slate-700 hover:border-cyan-500 transition-all text-gray-300 font-medium";
+                btn.innerText = ans;
+                btn.onclick = () => checkAnswer(index, btn);
+                optsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, btn) {
+            const correctIndex = questions[currentQ].correct;
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            // Disable all buttons
+            buttons.forEach(b => b.classList.add('disabled', 'pointer-events-none'));
+
+            if (selectedIndex === correctIndex) {
+                btn.classList.add('correct');
+                score++;
+            } else {
+                btn.classList.add('wrong');
+                // Highlight correct answer
+                buttons[correctIndex].classList.add('correct');
+            }
+
+            // Next question delay
+            setTimeout(() => {
+                currentQ++;
+                if (currentQ < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResult();
+                }
+            }, 1500);
+        }
+
+        function showResult() {
+            document.getElementById('quiz-question').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('quiz-progress').style.width = '100%';
+            
+            const scoreEl = document.getElementById('final-score');
+            const msgEl = document.getElementById('final-message');
+            
+            scoreEl.innerText = `${score}/${questions.length}`;
+            
+            if (score === 5) msgEl.innerText = "Tuyệt đối! Bạn chính là chuyên gia AI tương lai.";
+            else if (score >= 3) msgEl.innerText = "Khá lắm! Bạn có kiến thức nền tảng rất tốt.";
+            else msgEl.innerText = "Hãy thử đọc lại phần Công nghệ và làm lại nhé!";
+        }
+
+        function resetQuiz() {
+            currentQ = 0;
+            score = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-start').classList.remove('hidden');
+            document.getElementById('quiz-progress').style.width = '0%';
+        }
+    </script>
+</body>
+</html>
